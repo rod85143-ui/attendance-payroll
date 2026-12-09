@@ -1,0 +1,27 @@
+========================================================================
+SOFT LATE REMINDER
+========================================================================
+Date          : 2026-12-07
+Threshold     : 2 lates in the current month
+Generated at  : 2026-12-09 04:36:24
+
+The following employee(s) have reached 2 or more lates since the 1st of December 2026:
+
+• Rafay Sheikh (SLS008)
+  Lates this month : 3
+    - 2026-12-02: 15 min late (check-in 19:15:20, shift 7pm–4am)
+    - 2026-12-03: 32 min late (check-in 19:32:14, shift 7pm–4am)
+    - 2026-12-04: 32 min late (check-in 19:32:14, shift 7pm–4am)
+
+• Sheryar (SLS010)
+  Lates this month : 2
+    - 2026-12-04: 32 min late (check-in 19:32:14, shift 7pm–4am)
+    - 2026-12-07: 17 min late (check-in 19:17:49, shift 7pm–4am)
+
+• Noman (SLS011)
+  Lates this month : 2
+    - 2026-12-02: 15 min late (check-in 19:15:16, shift 7pm–4am)
+    - 2026-12-04: 32 min late (check-in 19:32:14, shift 7pm–4am)
+
+This is a soft reminder to arrive on time.
+========================================================================

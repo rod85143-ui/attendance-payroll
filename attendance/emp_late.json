@@ -1,0 +1,72 @@
+{
+  "employees": {
+    "SLS008": {
+      "name": "Rafay Sheikh",
+      "lates": [
+        {
+          "date": "2026-12-02",
+          "minutes_late": 15,
+          "shift": "7pm–4am",
+          "check_in": "19:15:20"
+        },
+        {
+          "date": "2026-12-03",
+          "minutes_late": 32,
+          "shift": "7pm–4am",
+          "check_in": "19:32:14"
+        },
+        {
+          "date": "2026-12-04",
+          "minutes_late": 32,
+          "shift": "7pm–4am",
+          "check_in": "19:32:14"
+        }
+      ]
+    },
+    "SLS010": {
+      "name": "Sheryar",
+      "lates": [
+        {
+          "date": "2026-12-04",
+          "minutes_late": 32,
+          "shift": "7pm–4am",
+          "check_in": "19:32:14"
+        },
+        {
+          "date": "2026-12-07",
+          "minutes_late": 17,
+          "shift": "7pm–4am",
+          "check_in": "19:17:49"
+        }
+      ]
+    },
+    "SLS011": {
+      "name": "Noman",
+      "lates": [
+        {
+          "date": "2026-12-02",
+          "minutes_late": 15,
+          "shift": "7pm–4am",
+          "check_in": "19:15:16"
+        },
+        {
+          "date": "2026-12-04",
+          "minutes_late": 32,
+          "shift": "7pm–4am",
+          "check_in": "19:32:14"
+        }
+      ]
+    },
+    "00000014": {
+      "name": "Syed Muhammad Khizer Rizvi",
+      "lates": [
+        {
+          "date": "2026-12-04",
+          "minutes_late": 32,
+          "shift": "7pm–4am",
+          "check_in": "19:32:14"
+        }
+      ]
+    }
+  }
+}

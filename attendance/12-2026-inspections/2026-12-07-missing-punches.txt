@@ -1,0 +1,13 @@
+ATTENDANCE EXCEPTION REPORT
+Date: December 7, 2026 | Total Exceptions: 6
+=======================================================
+
+[MISSING CHECK-IN & CHECK-OUT] (2)
+- Rafay Sheikh (SLS008)
+- Noman (SLS011)
+
+[MISSING CHECK-OUT] (4)
+- Sheryar (SLS010)
+- Nabeel Tariq (SLS012)
+- Noor Hassan (00000013)
+- Syed Muhammad Khizer Rizvi (00000014)

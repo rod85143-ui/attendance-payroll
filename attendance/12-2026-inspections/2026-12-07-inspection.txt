@@ -1,0 +1,104 @@
+========================================================================
+DAILY ATTENDANCE INSPECTION REPORT
+========================================================================
+Date inspected : 2026-12-07 (Monday)
+Source file    : C:\Users\PC\Documents\nhs-workspace\attendance-payroll\attendance\12-2026-daily-reports\2026-12-07.xlsx
+Generated at   : 2026-12-09 04:36:24
+Employees      : 6
+Late log       : C:\Users\PC\Documents\nhs-workspace\attendance-payroll\attendance\emp_late.json
+
+Summary        : 0 ALL GOOD  |  6 NOT FULFILLED  |  1 late today
+
+------------------------------------------------------------------------
+
+1. Rafay Sheikh  (SLS008)
+   Department   : Sales
+   Check-in     : —
+   Check-out    : —
+   Lates this month : 3
+   Late dates       : 2026-12-02 (15m), 2026-12-03 (32m), 2026-12-04 (32m)
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check in
+      • Forgot to check out
+   Notes
+      • Source status: A
+
+2. Sheryar  (SLS010)
+   Department   : Sales
+   Check-in     : 19:17:49
+   Check-out    : —
+   Detected shift: 7pm–4am (expected ~9.0h)
+   Late         : YES — 17 minutes
+   Lates this month : 2
+   Late dates       : 2026-12-04 (32m), 2026-12-07 (17m)
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check out
+      • Late by 17 min (shift 7pm–4am)
+   Notes
+      • Appears to be on 7pm–4am shift
+      • Source status: L-A
+
+3. Noman  (SLS011)
+   Department   : Sales
+   Check-in     : —
+   Check-out    : —
+   Lates this month : 2
+   Late dates       : 2026-12-02 (15m), 2026-12-04 (32m)
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check in
+      • Forgot to check out
+   Notes
+      • Source status: A
+
+4. Nabeel Tariq  (SLS012)
+   Department   : Sales
+   Check-in     : 21:11:43
+   Check-out    : —
+   Detected shift: 9pm–6am (expected ~9.0h)
+   Late         : No
+   Lates this month : 0
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check out
+   Notes
+      • On time for 9pm–6am
+      • Appears to be on 9pm–6am shift
+      • Source status: A
+
+5. Noor Hassan  (00000013)
+   Department   : Sales
+   Check-in     : 21:14:52
+   Check-out    : —
+   Detected shift: 9pm–6am (expected ~9.0h)
+   Late         : No
+   Lates this month : 0
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check out
+   Notes
+      • On time for 9pm–6am
+      • Appears to be on 9pm–6am shift
+      • Source status: A
+
+6. Syed Muhammad Khizer Rizvi  (00000014)
+   Department   : Sales
+   Check-in     : 19:13:19
+   Check-out    : —
+   Detected shift: 7pm–4am (expected ~9.0h)
+   Late         : No
+   Lates this month : 1
+   Late dates       : 2026-12-04 (32m)
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check out
+   Notes
+      • On time for 7pm–4am
+      • Appears to be on 7pm–4am shift
+      • Source status: A
+
+------------------------------------------------------------------------
+End of report
+========================================================================

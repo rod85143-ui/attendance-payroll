@@ -1,0 +1,108 @@
+========================================================================
+DAILY ATTENDANCE INSPECTION REPORT
+========================================================================
+Date inspected : 2026-12-02 (Wednesday)
+Source file    : C:\Users\PC\Documents\nhs-workspace\attendance-payroll\attendance\12-2026-daily-reports\2026-12-02.xlsx
+Generated at   : 2026-12-08 02:25:34
+Employees      : 6
+Late log       : C:\Users\PC\Documents\nhs-workspace\attendance-payroll\attendance\emp_late.json
+
+Summary        : 2 ALL GOOD  |  4 NOT FULFILLED  |  2 late today
+
+------------------------------------------------------------------------
+
+1. Rafay Sheikh  (SLS008)
+   Department   : Sales
+   Check-in     : 19:15:20
+   Check-out    : 03:35:07
+   Duration     : 8.33 hours
+   Detected shift: 7pm–4am (expected ~9.0h)
+   Late         : YES — 15 minutes
+   Lates this month : 3
+   Late dates       : 2026-12-02 (15m), 2026-12-03 (32m), 2026-12-04 (32m)
+   Result       : NOT FULFILLED
+   Issues
+      • Late by 15 min (shift 7pm–4am)
+      • Incomplete hours: worked 8.33h, expected ~9.0h (7pm–4am), short by 0.67h
+   Notes
+      • Source status: L-A
+
+2. Sheryar  (SLS010)
+   Department   : Sales
+   Check-in     : 19:14:59
+   Check-out    : 03:35:14
+   Duration     : 8.34 hours
+   Detected shift: 7pm–4am (expected ~9.0h)
+   Late         : No
+   Lates this month : 1
+   Late dates       : 2026-12-04 (32m)
+   Result       : NOT FULFILLED
+   Issues
+      • Incomplete hours: worked 8.34h, expected ~9.0h (7pm–4am), short by 0.66h
+   Notes
+      • On time for 7pm–4am
+      • Source status: A
+
+3. Noman  (SLS011)
+   Department   : Sales
+   Check-in     : 19:15:16
+   Check-out    : 03:35:07
+   Duration     : 8.33 hours
+   Detected shift: 7pm–4am (expected ~9.0h)
+   Late         : YES — 15 minutes
+   Lates this month : 2
+   Late dates       : 2026-12-02 (15m), 2026-12-04 (32m)
+   Result       : NOT FULFILLED
+   Issues
+      • Late by 15 min (shift 7pm–4am)
+      • Incomplete hours: worked 8.33h, expected ~9.0h (7pm–4am), short by 0.67h
+   Notes
+      • Source status: L-A
+
+4. Nabeel Tariq  (SLS012)
+   Department   : Sales
+   Check-in     : 21:08:51
+   Check-out    : 06:05:07
+   Duration     : 8.94 hours
+   Detected shift: 9pm–6am (expected ~9.0h)
+   Late         : No
+   Lates this month : 0
+   Result       : ALL GOOD
+   Notes
+      • On time for 9pm–6am
+      • Completed 8.94h of expected 9.0h (9pm–6am)
+      • Source status: A
+
+5. Noor Hassan  (00000013)
+   Department   : Sales
+   Check-in     : 21:08:51
+   Check-out    : 06:05:07
+   Duration     : 8.94 hours
+   Detected shift: 9pm–6am (expected ~9.0h)
+   Late         : No
+   Lates this month : 0
+   Result       : ALL GOOD
+   Notes
+      • On time for 9pm–6am
+      • Completed 8.94h of expected 9.0h (9pm–6am)
+      • Source status: A
+
+6. Syed Muhammad Khizer Rizvi  (00000014)
+   Department   : Sales
+   Check-in     : 19:08:51
+   Check-out    : 03:35:07
+   Duration     : 8.44 hours
+   Detected shift: 7pm–4am (expected ~9.0h)
+   Late         : No
+   Lates this month : 1
+   Late dates       : 2026-12-04 (32m)
+   Result       : NOT FULFILLED
+   Issues
+      • Incomplete hours: worked 8.44h, expected ~9.0h (7pm–4am), short by 0.56h
+   Notes
+      • On time for 7pm–4am
+      • Source status: A
+
+------------------------------------------------------------------------
+End of report
+========================================================================
