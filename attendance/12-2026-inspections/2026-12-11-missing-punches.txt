@@ -1,0 +1,16 @@
+ATTENDANCE EXCEPTION REPORT
+Date: December 11, 2026 | Total Exceptions: 7
+=======================================================
+
+[MISSING CHECK-IN & CHECK-OUT] (3)
+- Muhammad Ameen Iqbal (PBS-DSP-001)
+- Muhammad Abdullah Qureshi (PBS-OPS-001)
+- Noman (PBS-SLS-011)
+
+[MISSING CHECK-IN] (1)
+- Rafay Sheikh (PBS-SLS-008)
+
+[MISSING CHECK-OUT] (3)
+- Noor Hassan (PBS-OPS-013)
+- Wajahat Nadeem (PBS-DSP-002)
+- Nabeel Tariq (PBS-SLS-012)

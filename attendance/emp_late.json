@@ -1,6 +1,54 @@
 {
   "employees": {
-    "SLS008": {
+    "PBS-DSP-001": {
+      "name": "Muhammad Ameen Iqbal",
+      "lates": []
+    },
+    "PBS-DSP-002": {
+      "name": "Wajahat Nadeem",
+      "lates": [
+        {
+          "date": "2026-12-14",
+          "minutes_late": 53,
+          "shift": "7pm–4am",
+          "check_in": "19:53:04"
+        }
+      ]
+    },
+    "PBS-OPS-001": {
+      "name": "Muhammad Abdullah Qureshi",
+      "lates": []
+    },
+    "PBS-OPS-013": {
+      "name": "Noor Hassan",
+      "lates": [
+        {
+          "date": "2026-12-09",
+          "minutes_late": 24,
+          "shift": "9pm–6am",
+          "check_in": "21:24:40"
+        },
+        {
+          "date": "2026-12-10",
+          "minutes_late": 69,
+          "shift": "9pm–6am",
+          "check_in": "22:09:30"
+        },
+        {
+          "date": "2026-12-14",
+          "minutes_late": 21,
+          "shift": "9pm–6am",
+          "check_in": "21:21:37"
+        },
+        {
+          "date": "2026-12-15",
+          "minutes_late": 20,
+          "shift": "9pm–6am",
+          "check_in": "21:20:48"
+        }
+      ]
+    },
+    "PBS-SLS-008": {
       "name": "Rafay Sheikh",
       "lates": [
         {
@@ -20,10 +68,22 @@
           "minutes_late": 32,
           "shift": "7pm–4am",
           "check_in": "19:32:14"
+        },
+        {
+          "date": "2026-12-09",
+          "minutes_late": 19,
+          "shift": "7pm–4am",
+          "check_in": "19:19:44"
+        },
+        {
+          "date": "2026-12-14",
+          "minutes_late": 24,
+          "shift": "7pm–4am",
+          "check_in": "19:24:12"
         }
       ]
     },
-    "SLS010": {
+    "PBS-SLS-010": {
       "name": "Sheryar",
       "lates": [
         {
@@ -37,10 +97,40 @@
           "minutes_late": 17,
           "shift": "7pm–4am",
           "check_in": "19:17:49"
+        },
+        {
+          "date": "2026-12-08",
+          "minutes_late": 17,
+          "shift": "7pm–4am",
+          "check_in": "19:17:21"
+        },
+        {
+          "date": "2026-12-09",
+          "minutes_late": 16,
+          "shift": "7pm–4am",
+          "check_in": "19:16:26"
+        },
+        {
+          "date": "2026-12-10",
+          "minutes_late": 16,
+          "shift": "7pm–4am",
+          "check_in": "19:16:39"
+        },
+        {
+          "date": "2026-12-14",
+          "minutes_late": 16,
+          "shift": "7pm–4am",
+          "check_in": "19:16:45"
+        },
+        {
+          "date": "2026-12-15",
+          "minutes_late": 16,
+          "shift": "7pm–4am",
+          "check_in": "19:16:21"
         }
       ]
     },
-    "SLS011": {
+    "PBS-SLS-011": {
       "name": "Noman",
       "lates": [
         {
@@ -57,14 +147,49 @@
         }
       ]
     },
-    "00000014": {
+    "PBS-SLS-012": {
+      "name": "Nabeel Tariq",
+      "lates": [
+        {
+          "date": "2026-12-08",
+          "minutes_late": 16,
+          "shift": "9pm–6am",
+          "check_in": "21:16:12"
+        },
+        {
+          "date": "2026-12-15",
+          "minutes_late": 15,
+          "shift": "9pm–6am",
+          "check_in": "21:15:00"
+        }
+      ]
+    },
+    "PBS-SLS-014": {
       "name": "Syed Muhammad Khizer Rizvi",
       "lates": [
         {
-          "date": "2026-12-04",
+          "date": "2026-12-08",
+          "minutes_late": 24,
+          "shift": "7pm–4am",
+          "check_in": "19:24:07"
+        },
+        {
+          "date": "2026-12-09",
           "minutes_late": 32,
           "shift": "7pm–4am",
-          "check_in": "19:32:14"
+          "check_in": "19:32:06"
+        },
+        {
+          "date": "2026-12-10",
+          "minutes_late": 15,
+          "shift": "7pm–4am",
+          "check_in": "19:15:01"
+        },
+        {
+          "date": "2026-12-15",
+          "minutes_late": 22,
+          "shift": "7pm–4am",
+          "check_in": "19:22:42"
         }
       ]
     }

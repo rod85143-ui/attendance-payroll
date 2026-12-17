@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, time
 from pathlib import Path
 import calendar
 import logging
@@ -15,6 +15,7 @@ from scripts.excel_utils import (
     atomic_save, copy_cell_style, copy_row_style, parse_month_from_header,
     parse_time_value, set_auto_recalc,
 )
+from scripts.audit_trail import log_source_parsed, log_error
 
 DAILY_HEADERS = [
     "Department", "Employee Name", "Employee ID", "Clock In", "Clock Out",
@@ -22,6 +23,90 @@ DAILY_HEADERS = [
 ]
 
 REMARKS_HEADERS = ["Employee Name", "Employee ID", "Remarks"]
+
+# Shift definitions for auto-fill (matches inspection.py defaults)
+SHIFT_1_START = time(19, 0)   # 7pm shift start
+SHIFT_1_END = time(4, 0)      # 4am shift end (next day)
+SHIFT_2_START = time(21, 0)   # 9pm shift start
+SHIFT_2_END = time(6, 0)      # 6am shift end (next day)
+
+SHIFT_1_NAME = "7pm–4am"
+SHIFT_2_NAME = "9pm–6am"
+
+DEFAULT_GRACE_MINUTES = 20
+
+
+def _detect_shift_start(check_in: datetime) -> time | None:
+    """Detect which shift start applies based on check-in time."""
+    if not isinstance(check_in, datetime):
+        return None
+    t = check_in.time()
+    # Shift 2 window: 20:00–23:00
+    if time(20, 00) <= t <= time(23, 0):
+        return SHIFT_2_START
+    # Shift 1 window: 18:00–21:00
+    if time(18, 0) <= t <= time(21, 00):
+        return SHIFT_1_START
+    # Fallback: closer to which nominal start?
+    t_dt = datetime.combine(check_in.date(), t)
+    d19 = abs((t_dt - datetime.combine(check_in.date(), SHIFT_1_START)).total_seconds())
+    d21 = abs((t_dt - datetime.combine(check_in.date(), SHIFT_2_START)).total_seconds())
+    return SHIFT_2_START if d21 < d19 else SHIFT_1_START
+
+
+def _detect_shift_from_checkout(check_out: datetime) -> time | None:
+    """Detect which shift applies based on check-out time (for auto-fill when check-in is missing)."""
+    if not isinstance(check_out, datetime):
+        return None
+    t = check_out.time()
+    # If checkout is early morning (before noon), it's likely a night shift
+    if t < time(12, 0):
+        # Checkout around 4am → Shift 1 (7pm-4am)
+        # Checkout around 6am → Shift 2 (9pm-6am)
+        if t <= time(5, 0):
+            return SHIFT_1_START  # 7pm start → 4am end
+        else:
+            return SHIFT_2_START  # 9pm start → 6am end
+    return None
+
+
+def _auto_fill_missing_punch(record: dict) -> bool:
+    """Auto-fill missing punch based on detected shift. Returns True if a punch was filled."""
+    check_in = record.get("clock_in")
+    check_out = record.get("clock_out")
+
+    if check_in is None and check_out is not None:
+        # Missing clock-in, detect shift from check-out
+        shift_start = _detect_shift_from_checkout(check_out)
+        if shift_start is not None:
+            work_date = record.get("work_date")
+            if work_date is None and isinstance(check_out, datetime):
+                work_date = check_out.date()
+            # Clock-in is the day BEFORE check-out (night shift spans midnight)
+            clock_in_date = work_date - timedelta(days=1)
+            record["clock_in"] = datetime.combine(clock_in_date, shift_start)
+            record["clock_in_note"] = "Clock-in Missing - Adjusted by System"
+            return True
+
+    elif check_out is None and check_in is not None:
+        # Missing clock-out, detect shift from check-in
+        shift_start = _detect_shift_start(check_in)
+        if shift_start is not None:
+            work_date = record.get("work_date")
+            if work_date is None and isinstance(check_in, datetime):
+                work_date = check_in.date()
+            # Determine shift end time based on shift start
+            if shift_start == SHIFT_1_START:
+                shift_end = SHIFT_1_END  # 4am
+            else:
+                shift_end = SHIFT_2_END  # 6am
+            # Clock-out is next day
+            checkout_date = work_date + timedelta(days=1)
+            record["clock_out"] = datetime.combine(checkout_date, shift_end)
+            record["clock_out_note"] = "Clock-out Missing - Adjusted by System"
+            return True
+
+    return False
 
 
 def _first_value_after_label(ws, row: int, label: str, max_col: int = 32):
@@ -133,20 +218,46 @@ def parse_source_workbook(source_path: Path):
             })
 
     wb.close()
+    log_source_parsed(
+        source_file=str(source_path),
+        records_count=len(all_records),
+        issues=issues if issues else None,
+    )
     return (year, month, start_date, end_date), all_records, issues, employee_sections
 
 
-def copy_missing_punches(records):
+def copy_missing_punches(records, auto_fill=False):
+    """Fill missing punches. If auto_fill=True, set missing side to expected shift time.
+    Returns the count of punches that were filled."""
+    filled_count = 0
     for record in records:
-        check_in = record["clock_in"]
-        check_out = record["clock_out"]
-        if check_in is None:
-            if check_out is not None:
+        check_in = record.get("clock_in")
+        check_out = record.get("clock_out")
+
+        if auto_fill:
+            filled = _auto_fill_missing_punch(record)
+            if filled:
+                filled_count += 1
+            else:
+                # Fallback to original copy behavior if shift can't be detected
+                if check_in is None and check_out is not None:
+                    record["clock_in"] = check_out
+                    record["clock_in_note"] = "Clock-in Missing"
+                    filled_count += 1
+                elif check_out is None and check_in is not None:
+                    record["clock_out"] = check_in
+                    record["clock_out_note"] = "Clock-out Missing"
+                    filled_count += 1
+        else:
+            if check_in is None and check_out is not None:
                 record["clock_in"] = check_out
                 record["clock_in_note"] = "Clock-in Missing"
-        elif check_out is None:
-            record["clock_out"] = check_in
-            record["clock_out_note"] = "Clock-out Missing"
+                filled_count += 1
+            elif check_out is None and check_in is not None:
+                record["clock_out"] = check_in
+                record["clock_out_note"] = "Clock-out Missing"
+                filled_count += 1
+    return filled_count
 
 
 def _style_daily_sheet(ws, monthly_template_path: Path | None):
@@ -196,15 +307,20 @@ def write_daily_workbook(records, output_path: Path, monthly_template_path=None)
             cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
 
     for idx, rec in enumerate(records, start=2):
-        values = [
-            rec["department"], rec["employee_name"], rec["employee_id"],
-            rec["clock_in"], rec["clock_out"], None, None, rec["type"],
-            rec["clock_in_note"], rec["clock_out_note"],
-        ]
-        for col, value in enumerate(values, 1):
-            ws.cell(idx, col, value)
+        # Write Department (col A), Employee Name (col B), Employee ID (col C) - actual values from source
+        ws.cell(idx, 1, rec["department"])
+        ws.cell(idx, 2, rec["employee_name"])
+        ws.cell(idx, 3, rec["employee_id"])
+        
+        # Clock In, Clock Out, Duration, Duration Decimal, Type, Notes
+        ws.cell(idx, 4, rec["clock_in"])
+        ws.cell(idx, 5, rec["clock_out"])
         ws.cell(idx, 6, f'=IF(OR(D{idx}="",E{idx}=""),"",E{idx}-D{idx})')
         ws.cell(idx, 7, f'=IF(F{idx}="","",F{idx}*24)')
+        ws.cell(idx, 8, rec["type"])
+        ws.cell(idx, 9, rec["clock_in_note"])
+        ws.cell(idx, 10, rec["clock_out_note"])
+        
         ws.cell(idx, 4).number_format = "yyyy-mm-dd hh:mm:ss"
         ws.cell(idx, 5).number_format = "yyyy-mm-dd hh:mm:ss"
         ws.cell(idx, 6).number_format = "[h]:mm:ss"
@@ -223,10 +339,15 @@ def write_daily_workbook(records, output_path: Path, monthly_template_path=None)
     remark_row = 2
     for record in records:
         remarks = record["clock_in_note"] or record["clock_out_note"]
-        if remarks not in {"Clock-in Missing", "Clock-out Missing"}:
+        if not remarks or "Missing" not in remarks:
             continue
+        # Employee Name in Remarks col A
         remarks_ws.cell(remark_row, 1, record["employee_name"])
-        remarks_ws.cell(remark_row, 2, record["employee_id"])
+        # Employee ID lookup formula in Remarks col B
+        remarks_ws.cell(remark_row, 2, 
+            f'=IFERROR(INDEX(\'Time Clock Report\'!$C$2:$C${len(records)+1}, '
+            f'MATCH(TRIM(A{remark_row}), INDEX(TRIM(\'Time Clock Report\'!$B$2:$B${len(records)+1}), 0), 0)), "")')
+        # Remarks in col C - show the adjusted note with system adjustment info
         remarks_ws.cell(remark_row, 3, remarks)
         remark_row += 1
 
@@ -297,8 +418,8 @@ def _is_matching_generated_daily_file(path: Path, expected_records) -> bool:
                     record["clock_in_note"] or record["clock_out_note"],
                 ]
                 for record in expected_records
-                if record["clock_in_note"] in {"Clock-in Missing", "Clock-out Missing"}
-                or record["clock_out_note"] in {"Clock-in Missing", "Clock-out Missing"}
+                if record["clock_in_note"] and "Missing" in record["clock_in_note"]
+                or record["clock_out_note"] and "Missing" in record["clock_out_note"]
             ]
             if remarks_ws.max_row != len(expected_remarks) + 1:
                 wb.close()
@@ -319,9 +440,10 @@ def _is_matching_generated_daily_file(path: Path, expected_records) -> bool:
 def generate_daily_reports(source_path: Path, attendance_root: Path,
                            monthly_template_path: Path | None = None,
                            target_date: str | None = None,
-                           duplicate_policy: str = "skip"):
+                           duplicate_policy: str = "skip",
+                           auto_fill: bool = False):
     period, records, issues, employees = parse_source_workbook(source_path)
-    copy_missing_punches(records)
+    auto_filled_count = copy_missing_punches(records, auto_fill=auto_fill)
     year, month, start_date, end_date = period
     folder_name = f"{start_date.month:02d}-{year}-daily-reports"
     output_dir = Path(attendance_root) / folder_name
@@ -377,4 +499,5 @@ def generate_daily_reports(source_path: Path, attendance_root: Path,
         "source_records": len(records),
         "results": results,
         "issues": issues,
+        "auto_filled_count": auto_filled_count,
     }

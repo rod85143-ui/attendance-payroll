@@ -19,7 +19,7 @@ DAILY_HEADERS = [
 
 
 def _read_daily_file(path: Path, expected_year: int, expected_month: int):
-    wb = load_workbook(path, data_only=False, read_only=False)
+    wb = load_workbook(path, data_only=True, read_only=False)
     if "Time Clock Report" not in wb.sheetnames:
         wb.close()
         raise ValueError(f"{path.name}: worksheet 'Time Clock Report' is missing.")
@@ -28,6 +28,40 @@ def _read_daily_file(path: Path, expected_year: int, expected_month: int):
     if headers != DAILY_HEADERS:
         wb.close()
         raise ValueError(f"{path.name}: unexpected daily report headers: {headers}")
+
+    def compute_department(emp_name: str) -> str:
+        if not emp_name:
+            return ""
+        if emp_name in ("Muhammad Ameen Iqbal", "Wajahat Nadeem"):
+            return "Dispatching"
+        if emp_name in ("Muhammad Abdullah Qureshi", "Noor Hassan"):
+            return "AI & Revenue Operations"
+        return "Sales"
+
+    def compute_employee_id(dept: str, emp_name: str) -> str:
+        if not dept or not emp_name:
+            return ""
+        dept = dept.strip()
+        emp_name = emp_name.strip()
+        if dept == "Dispatching" and emp_name == "Muhammad Ameen Iqbal":
+            return "PBS-DSP-001"
+        if dept == "AI & Revenue Operations" and emp_name == "Muhammad Abdullah Qureshi":
+            return "PBS-OPS-001"
+        if dept == "Dispatching" and emp_name == "Wajahat Nadeem":
+            return "PBS-DSP-002"
+        if dept == "Sales" and emp_name == "Rafay Sheikh":
+            return "PBS-SLS-008"
+        if dept == "Sales" and emp_name == "Sheryar":
+            return "PBS-SLS-010"
+        if dept == "Sales" and emp_name == "Noman":
+            return "PBS-SLS-011"
+        if dept == "Sales" and emp_name == "Nabeel Tariq":
+            return "PBS-SLS-012"
+        if dept == "AI & Revenue Operations" and emp_name == "Noor Hassan":
+            return "PBS-OPS-013"
+        if dept == "Sales" and emp_name == "Syed Muhammad Khizer Rizvi":
+            return "PBS-SLS-014"
+        return "NOT FOUND"
 
     records = []
     for row in range(2, ws.max_row + 1):
@@ -41,13 +75,19 @@ def _read_daily_file(path: Path, expected_year: int, expected_month: int):
         if not name and not emp_id:
             continue
 
+        if emp_id is None and name:
+            dept = compute_department(name)
+            emp_id = compute_employee_id(dept, name)
+        dept_val = ws.cell(row, 1).value
+        if dept_val is None and name:
+            dept_val = compute_department(name)
+
         anchor = clock_in or clock_out
         if isinstance(anchor, datetime):
             work_date = anchor.date()
         elif isinstance(anchor, date):
             work_date = anchor
         else:
-            # Status-only rows have no clock-in/out; date is derived from filename.
             match = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", path.stem)
             if not match:
                 raise ValueError(f"{path.name}: cannot determine date for status-only record.")
@@ -56,14 +96,11 @@ def _read_daily_file(path: Path, expected_year: int, expected_month: int):
         if work_date.year != expected_year or work_date.month != expected_month:
             raise ValueError(f"{path.name}: contains a record outside {expected_year}-{expected_month:02d}.")
 
-        # Saturday and Sunday are non-working days for this organization.
-        # Keep a weekend row only when it contains an actual clock punch;
-        # status-only weekend markers (for example, '#') are not attendance.
         if work_date.weekday() >= 5 and not (clock_in or clock_out):
             continue
 
         records.append({
-            "department": ws.cell(row, 1).value,
+            "department": dept_val,
             "employee_name": name,
             "employee_id": emp_id,
             "clock_in": clock_in,

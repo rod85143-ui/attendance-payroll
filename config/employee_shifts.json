@@ -1,0 +1,83 @@
+{
+  "PBS-SLS-008": {
+    "name": "Rafay Sheikh",
+    "shift": "7pm–4am",
+    "shift_name": "Night Shift 1",
+    "expected_start": "19:00",
+    "expected_end": "04:00",
+    "expected_hours": 9.0,
+    "department": "Sales"
+  },
+  "PBS-SLS-010": {
+    "name": "Sheryar",
+    "shift": "7pm–4am",
+    "shift_name": "Night Shift 1",
+    "expected_start": "19:00",
+    "expected_end": "04:00",
+    "expected_hours": 9.0,
+    "department": "Sales"
+  },
+  "PBS-SLS-011": {
+    "name": "Noman",
+    "shift": "7pm–4am",
+    "shift_name": "Night Shift 1",
+    "expected_start": "19:00",
+    "expected_end": "04:00",
+    "expected_hours": 9.0,
+    "department": "Sales"
+  },
+  "PBS-SLS-012": {
+    "name": "Nabeel Tariq",
+    "shift": "9pm–6am",
+    "shift_name": "Night Shift 2",
+    "expected_start": "21:00",
+    "expected_end": "06:00",
+    "expected_hours": 9.0,
+    "department": "Sales"
+  },
+  "PBS-OPS-013": {
+    "name": "Noor Hassan",
+    "shift": "9pm–6am",
+    "shift_name": "Night Shift 2",
+    "expected_start": "21:00",
+    "expected_end": "06:00",
+    "expected_hours": 9.0,
+    "department": "AI & Revenue Operations"
+  },
+  "PBS-SLS-014": {
+    "name": "Syed Muhammad Khizer Rizvi",
+    "shift": "7pm–4am",
+    "shift_name": "Night Shift 1",
+    "expected_start": "19:00",
+    "expected_end": "04:00",
+    "expected_hours": 9.0,
+    "department": "Sales"
+  },
+  "PBS-DSP-001": {
+    "name": "Muhammad Ameen Iqbal",
+    "shift": "9pm–6am",
+    "shift_name": "Night Shift 2",
+    "expected_start": "21:00",
+    "expected_end": "06:00",
+    "expected_hours": 9.0,
+    "department": "DSP"
+  },
+  "PBS-DSP-002": {
+    "name": "Wajahat Nadeem",
+    "shift": "7pm–4am",
+    "shift_name": "Night Shift 1",
+    "expected_start": "19:00",
+    "expected_end": "04:00",
+    "expected_hours": 9.0,
+    "department": "DSP"
+  },
+  "PBS-OPS-001": {
+    "name": "Muhammad Abdullah Qureshi",
+    "shift": "9pm–6am",
+    "shift_name": "Night Shift 2",
+    "expected_start": "21:00",
+    "expected_end": "06:00",
+    "expected_hours": 9.0,
+    "department": "AI & Revenue Operations"
+  }
+}

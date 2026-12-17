@@ -1,0 +1,70 @@
+ATTENDANCE EXCEPTION REPORT
+Date: December 1, 2026 | Total Exceptions: 7
+=======================================================
+
+[MISSING CHECK-IN & CHECK-OUT] (4)
+- Muhammad Abdullah Qureshi (=IF(AND(TRIM(A3)="Dispatching", TRIM(B3)="Muhammad Ameen Iqbal"), "PBS-DSP-001",
+IF(AND(TRIM(A3)="AI & Revenue Operations", TRIM(B3)="Muhammad Abdullah Qureshi"), "PBS-OPS-001",
+IF(AND(TRIM(A3)="Dispatching", TRIM(B3)="Wajahat Nadeem"), "PBS-DSP-002",
+IF(AND(TRIM(A3)="Sales", TRIM(B3)="Rafay Sheikh"), "PBS-SLS-008",
+IF(AND(TRIM(A3)="Sales", TRIM(B3)="Sheryar"), "PBS-SLS-010",
+IF(AND(TRIM(A3)="Sales", TRIM(B3)="Noman"), "PBS-SLS-011",
+IF(AND(TRIM(A3)="Sales", TRIM(B3)="Nabeel Tariq"), "PBS-SLS-012",
+IF(AND(TRIM(A3)="AI & Revenue Operations", TRIM(B3)="Noor Hassan"), "PBS-OPS-013",
+IF(AND(TRIM(A3)="Sales", TRIM(B3)="Syed Muhammad Khizer Rizvi"), "PBS-SLS-014", "NOT FOUND"))))))))))
+- Wajahat Nadeem (=IF(AND(TRIM(A4)="Dispatching", TRIM(B4)="Muhammad Ameen Iqbal"), "PBS-DSP-001",
+IF(AND(TRIM(A4)="AI & Revenue Operations", TRIM(B4)="Muhammad Abdullah Qureshi"), "PBS-OPS-001",
+IF(AND(TRIM(A4)="Dispatching", TRIM(B4)="Wajahat Nadeem"), "PBS-DSP-002",
+IF(AND(TRIM(A4)="Sales", TRIM(B4)="Rafay Sheikh"), "PBS-SLS-008",
+IF(AND(TRIM(A4)="Sales", TRIM(B4)="Sheryar"), "PBS-SLS-010",
+IF(AND(TRIM(A4)="Sales", TRIM(B4)="Noman"), "PBS-SLS-011",
+IF(AND(TRIM(A4)="Sales", TRIM(B4)="Nabeel Tariq"), "PBS-SLS-012",
+IF(AND(TRIM(A4)="AI & Revenue Operations", TRIM(B4)="Noor Hassan"), "PBS-OPS-013",
+IF(AND(TRIM(A4)="Sales", TRIM(B4)="Syed Muhammad Khizer Rizvi"), "PBS-SLS-014", "NOT FOUND"))))))))))
+- Noor Hassan (=IF(AND(TRIM(A9)="Dispatching", TRIM(B9)="Muhammad Ameen Iqbal"), "PBS-DSP-001",
+IF(AND(TRIM(A9)="AI & Revenue Operations", TRIM(B9)="Muhammad Abdullah Qureshi"), "PBS-OPS-001",
+IF(AND(TRIM(A9)="Dispatching", TRIM(B9)="Wajahat Nadeem"), "PBS-DSP-002",
+IF(AND(TRIM(A9)="Sales", TRIM(B9)="Rafay Sheikh"), "PBS-SLS-008",
+IF(AND(TRIM(A9)="Sales", TRIM(B9)="Sheryar"), "PBS-SLS-010",
+IF(AND(TRIM(A9)="Sales", TRIM(B9)="Noman"), "PBS-SLS-011",
+IF(AND(TRIM(A9)="Sales", TRIM(B9)="Nabeel Tariq"), "PBS-SLS-012",
+IF(AND(TRIM(A9)="AI & Revenue Operations", TRIM(B9)="Noor Hassan"), "PBS-OPS-013",
+IF(AND(TRIM(A9)="Sales", TRIM(B9)="Syed Muhammad Khizer Rizvi"), "PBS-SLS-014", "NOT FOUND"))))))))))
+- Syed Muhammad Khizer Rizvi (=IF(AND(TRIM(A10)="Dispatching", TRIM(B10)="Muhammad Ameen Iqbal"), "PBS-DSP-001",
+IF(AND(TRIM(A10)="AI & Revenue Operations", TRIM(B10)="Muhammad Abdullah Qureshi"), "PBS-OPS-001",
+IF(AND(TRIM(A10)="Dispatching", TRIM(B10)="Wajahat Nadeem"), "PBS-DSP-002",
+IF(AND(TRIM(A10)="Sales", TRIM(B10)="Rafay Sheikh"), "PBS-SLS-008",
+IF(AND(TRIM(A10)="Sales", TRIM(B10)="Sheryar"), "PBS-SLS-010",
+IF(AND(TRIM(A10)="Sales", TRIM(B10)="Noman"), "PBS-SLS-011",
+IF(AND(TRIM(A10)="Sales", TRIM(B10)="Nabeel Tariq"), "PBS-SLS-012",
+IF(AND(TRIM(A10)="AI & Revenue Operations", TRIM(B10)="Noor Hassan"), "PBS-OPS-013",
+IF(AND(TRIM(A10)="Sales", TRIM(B10)="Syed Muhammad Khizer Rizvi"), "PBS-SLS-014", "NOT FOUND"))))))))))
+
+[MISSING CHECK-OUT] (3)
+- Muhammad Ameen Iqbal (=IF(AND(TRIM(A2)="Dispatching", TRIM(B2)="Muhammad Ameen Iqbal"), "PBS-DSP-001",
+ IF(AND(TRIM(A2)="AI & Revenue Operations", TRIM(B2)="Muhammad Abdullah Qureshi"), "PBS-OPS-001",
+ IF(AND(TRIM(A2)="Dispatching", TRIM(B2)="Wajahat Nadeem"), "PBS-DSP-002",
+ IF(AND(TRIM(A2)="Sales", TRIM(B2)="Rafay Sheikh"), "PBS-SLS-008",
+ IF(AND(TRIM(A2)="Sales", TRIM(B2)="Sheryar"), "PBS-SLS-010",
+ IF(AND(TRIM(A2)="Sales", TRIM(B2)="Noman"), "PBS-SLS-011",
+ IF(AND(TRIM(A2)="Sales", TRIM(B2)="Nabeel Tariq"), "PBS-SLS-012",
+ IF(AND(TRIM(A2)="AI & Revenue Operations", TRIM(B2)="Noor Hassan"), "PBS-OPS-013",
+ IF(AND(TRIM(A2)="Sales", TRIM(B2)="Syed Muhammad Khizer Rizvi"), "PBS-SLS-014", "NOT FOUND"))))))))))
+- Noman (=IF(AND(TRIM(A7)="Dispatching", TRIM(B7)="Muhammad Ameen Iqbal"), "PBS-DSP-001",
+IF(AND(TRIM(A7)="AI & Revenue Operations", TRIM(B7)="Muhammad Abdullah Qureshi"), "PBS-OPS-001",
+IF(AND(TRIM(A7)="Dispatching", TRIM(B7)="Wajahat Nadeem"), "PBS-DSP-002",
+IF(AND(TRIM(A7)="Sales", TRIM(B7)="Rafay Sheikh"), "PBS-SLS-008",
+IF(AND(TRIM(A7)="Sales", TRIM(B7)="Sheryar"), "PBS-SLS-010",
+IF(AND(TRIM(A7)="Sales", TRIM(B7)="Noman"), "PBS-SLS-011",
+IF(AND(TRIM(A7)="Sales", TRIM(B7)="Nabeel Tariq"), "PBS-SLS-012",
+IF(AND(TRIM(A7)="AI & Revenue Operations", TRIM(B7)="Noor Hassan"), "PBS-OPS-013",
+IF(AND(TRIM(A7)="Sales", TRIM(B7)="Syed Muhammad Khizer Rizvi"), "PBS-SLS-014", "NOT FOUND"))))))))))
+- Nabeel Tariq (=IF(AND(TRIM(A8)="Dispatching", TRIM(B8)="Muhammad Ameen Iqbal"), "PBS-DSP-001",
+IF(AND(TRIM(A8)="AI & Revenue Operations", TRIM(B8)="Muhammad Abdullah Qureshi"), "PBS-OPS-001",
+IF(AND(TRIM(A8)="Dispatching", TRIM(B8)="Wajahat Nadeem"), "PBS-DSP-002",
+IF(AND(TRIM(A8)="Sales", TRIM(B8)="Rafay Sheikh"), "PBS-SLS-008",
+IF(AND(TRIM(A8)="Sales", TRIM(B8)="Sheryar"), "PBS-SLS-010",
+IF(AND(TRIM(A8)="Sales", TRIM(B8)="Noman"), "PBS-SLS-011",
+IF(AND(TRIM(A8)="Sales", TRIM(B8)="Nabeel Tariq"), "PBS-SLS-012",
+IF(AND(TRIM(A8)="AI & Revenue Operations", TRIM(B8)="Noor Hassan"), "PBS-OPS-013",
+IF(AND(TRIM(A8)="Sales", TRIM(B8)="Syed Muhammad Khizer Rizvi"), "PBS-SLS-014", "NOT FOUND"))))))))))

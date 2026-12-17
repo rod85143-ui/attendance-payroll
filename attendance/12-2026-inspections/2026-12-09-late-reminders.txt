@@ -1,0 +1,21 @@
+========================================================================
+SOFT LATE REMINDER
+========================================================================
+Date          : 2026-12-09
+Threshold     : 2 lates in the current month
+Generated at  : 2026-12-16 23:07:47
+
+The following employee(s) have reached 2 or more lates since the 1st of December 2026:
+
+• Syed Muhammad Khizer Rizvi (PBS-SLS-014)
+  Lates this month : 2
+    - 2026-12-08: 24 min late (check-in 19:24:07, shift 7pm–4am)
+    - 2026-12-09: 32 min late (check-in 19:32:06, shift 7pm–4am)
+
+• Sheryar (PBS-SLS-010)
+  Lates this month : 2
+    - 2026-12-08: 17 min late (check-in 19:17:21, shift 7pm–4am)
+    - 2026-12-09: 16 min late (check-in 19:16:26, shift 7pm–4am)
+
+This is a soft reminder to arrive on time.
+========================================================================

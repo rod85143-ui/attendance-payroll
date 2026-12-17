@@ -1,0 +1,215 @@
+========================================================================
+DAILY ATTENDANCE INSPECTION REPORT
+========================================================================
+Date inspected : 2026-12-01 (Tuesday)
+Source file    : C:\Users\PC\Documents\nhs-workspace\Company Projects\attendance-payroll\attendance\12-2026-daily-reports\2026-12-01.xlsx
+Generated at   : 2026-12-16 23:01:23
+Employees      : 9
+Late log       : C:\Users\PC\Documents\nhs-workspace\Company Projects\attendance-payroll\attendance\emp_late.json
+
+Summary        : 0 ALL GOOD  |  9 NOT FULFILLED  |  4 late today
+
+------------------------------------------------------------------------
+
+1. Muhammad Ameen Iqbal  (=IF(AND(TRIM(A2)="Dispatching", TRIM(B2)="Muhammad Ameen Iqbal"), "PBS-DSP-001",
+ IF(AND(TRIM(A2)="AI & Revenue Operations", TRIM(B2)="Muhammad Abdullah Qureshi"), "PBS-OPS-001",
+ IF(AND(TRIM(A2)="Dispatching", TRIM(B2)="Wajahat Nadeem"), "PBS-DSP-002",
+ IF(AND(TRIM(A2)="Sales", TRIM(B2)="Rafay Sheikh"), "PBS-SLS-008",
+ IF(AND(TRIM(A2)="Sales", TRIM(B2)="Sheryar"), "PBS-SLS-010",
+ IF(AND(TRIM(A2)="Sales", TRIM(B2)="Noman"), "PBS-SLS-011",
+ IF(AND(TRIM(A2)="Sales", TRIM(B2)="Nabeel Tariq"), "PBS-SLS-012",
+ IF(AND(TRIM(A2)="AI & Revenue Operations", TRIM(B2)="Noor Hassan"), "PBS-OPS-013",
+ IF(AND(TRIM(A2)="Sales", TRIM(B2)="Syed Muhammad Khizer Rizvi"), "PBS-SLS-014", "NOT FOUND"))))))))))
+   Department   : =IF(OR(B2="Muhammad Ameen Iqbal", B2="Wajahat Nadeem"), "Dispatching", IF(OR(B2="Muhammad Abdullah Qureshi", B2="Noor Hassan"), "AI & Revenue Operations", "Sales"))
+   Check-in     : 21:18:05
+   Check-out    : —
+   Detected shift: 9pm–6am (expected ~9.0h)
+   Late         : YES — 18 minutes
+   Lates this month : 1
+   Late dates       : 2026-12-01 (18m)
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check out
+      • Late by 18 min (shift 9pm–6am)
+   Notes
+      • Appears to be on 9pm–6am shift
+      • Source status: Work
+
+2. Muhammad Abdullah Qureshi  (=IF(AND(TRIM(A3)="Dispatching", TRIM(B3)="Muhammad Ameen Iqbal"), "PBS-DSP-001",
+IF(AND(TRIM(A3)="AI & Revenue Operations", TRIM(B3)="Muhammad Abdullah Qureshi"), "PBS-OPS-001",
+IF(AND(TRIM(A3)="Dispatching", TRIM(B3)="Wajahat Nadeem"), "PBS-DSP-002",
+IF(AND(TRIM(A3)="Sales", TRIM(B3)="Rafay Sheikh"), "PBS-SLS-008",
+IF(AND(TRIM(A3)="Sales", TRIM(B3)="Sheryar"), "PBS-SLS-010",
+IF(AND(TRIM(A3)="Sales", TRIM(B3)="Noman"), "PBS-SLS-011",
+IF(AND(TRIM(A3)="Sales", TRIM(B3)="Nabeel Tariq"), "PBS-SLS-012",
+IF(AND(TRIM(A3)="AI & Revenue Operations", TRIM(B3)="Noor Hassan"), "PBS-OPS-013",
+IF(AND(TRIM(A3)="Sales", TRIM(B3)="Syed Muhammad Khizer Rizvi"), "PBS-SLS-014", "NOT FOUND"))))))))))
+   Department   : =IF(OR(B3="Muhammad Ameen Iqbal", B3="Wajahat Nadeem"), "Dispatching", IF(OR(B3="Muhammad Abdullah Qureshi", B3="Noor Hassan"), "AI & Revenue Operations", "Sales"))
+   Check-in     : —
+   Check-out    : —
+   Lates this month : 0
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check in
+      • Forgot to check out
+   Notes
+      • Source status: Work
+
+3. Wajahat Nadeem  (=IF(AND(TRIM(A4)="Dispatching", TRIM(B4)="Muhammad Ameen Iqbal"), "PBS-DSP-001",
+IF(AND(TRIM(A4)="AI & Revenue Operations", TRIM(B4)="Muhammad Abdullah Qureshi"), "PBS-OPS-001",
+IF(AND(TRIM(A4)="Dispatching", TRIM(B4)="Wajahat Nadeem"), "PBS-DSP-002",
+IF(AND(TRIM(A4)="Sales", TRIM(B4)="Rafay Sheikh"), "PBS-SLS-008",
+IF(AND(TRIM(A4)="Sales", TRIM(B4)="Sheryar"), "PBS-SLS-010",
+IF(AND(TRIM(A4)="Sales", TRIM(B4)="Noman"), "PBS-SLS-011",
+IF(AND(TRIM(A4)="Sales", TRIM(B4)="Nabeel Tariq"), "PBS-SLS-012",
+IF(AND(TRIM(A4)="AI & Revenue Operations", TRIM(B4)="Noor Hassan"), "PBS-OPS-013",
+IF(AND(TRIM(A4)="Sales", TRIM(B4)="Syed Muhammad Khizer Rizvi"), "PBS-SLS-014", "NOT FOUND"))))))))))
+   Department   : =IF(OR(B4="Muhammad Ameen Iqbal", B4="Wajahat Nadeem"), "Dispatching", IF(OR(B4="Muhammad Abdullah Qureshi", B4="Noor Hassan"), "AI & Revenue Operations", "Sales"))
+   Check-in     : —
+   Check-out    : —
+   Lates this month : 0
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check in
+      • Forgot to check out
+   Notes
+      • Source status: Work
+
+4. Rafay Sheikh  (=IF(AND(TRIM(A5)="Dispatching", TRIM(B5)="Muhammad Ameen Iqbal"), "PBS-DSP-001",
+IF(AND(TRIM(A5)="AI & Revenue Operations", TRIM(B5)="Muhammad Abdullah Qureshi"), "PBS-OPS-001",
+IF(AND(TRIM(A5)="Dispatching", TRIM(B5)="Wajahat Nadeem"), "PBS-DSP-002",
+IF(AND(TRIM(A5)="Sales", TRIM(B5)="Rafay Sheikh"), "PBS-SLS-008",
+IF(AND(TRIM(A5)="Sales", TRIM(B5)="Sheryar"), "PBS-SLS-010",
+IF(AND(TRIM(A5)="Sales", TRIM(B5)="Noman"), "PBS-SLS-011",
+IF(AND(TRIM(A5)="Sales", TRIM(B5)="Nabeel Tariq"), "PBS-SLS-012",
+IF(AND(TRIM(A5)="AI & Revenue Operations", TRIM(B5)="Noor Hassan"), "PBS-OPS-013",
+IF(AND(TRIM(A5)="Sales", TRIM(B5)="Syed Muhammad Khizer Rizvi"), "PBS-SLS-014", "NOT FOUND"))))))))))
+   Department   : =IF(OR(B5="Muhammad Ameen Iqbal", B5="Wajahat Nadeem"), "Dispatching", IF(OR(B5="Muhammad Abdullah Qureshi", B5="Noor Hassan"), "AI & Revenue Operations", "Sales"))
+   Check-in     : 19:27:38
+   Check-out    : 03:35:07
+   Duration     : 8.12 hours
+   Detected shift: 7pm–4am (expected ~9.0h)
+   Late         : YES — 27 minutes
+   Lates this month : 1
+   Late dates       : 2026-12-01 (27m)
+   Result       : NOT FULFILLED
+   Issues
+      • Late by 27 min (shift 7pm–4am)
+      • Incomplete hours: worked 8.12h, expected ~9.0h (7pm–4am), short by 0.88h
+   Notes
+      • Source status: Work
+
+5. Sheryar  (=IF(AND(TRIM(A6)="Dispatching", TRIM(B6)="Muhammad Ameen Iqbal"), "PBS-DSP-001",
+IF(AND(TRIM(A6)="AI & Revenue Operations", TRIM(B6)="Muhammad Abdullah Qureshi"), "PBS-OPS-001",
+IF(AND(TRIM(A6)="Dispatching", TRIM(B6)="Wajahat Nadeem"), "PBS-DSP-002",
+IF(AND(TRIM(A6)="Sales", TRIM(B6)="Rafay Sheikh"), "PBS-SLS-008",
+IF(AND(TRIM(A6)="Sales", TRIM(B6)="Sheryar"), "PBS-SLS-010",
+IF(AND(TRIM(A6)="Sales", TRIM(B6)="Noman"), "PBS-SLS-011",
+IF(AND(TRIM(A6)="Sales", TRIM(B6)="Nabeel Tariq"), "PBS-SLS-012",
+IF(AND(TRIM(A6)="AI & Revenue Operations", TRIM(B6)="Noor Hassan"), "PBS-OPS-013",
+IF(AND(TRIM(A6)="Sales", TRIM(B6)="Syed Muhammad Khizer Rizvi"), "PBS-SLS-014", "NOT FOUND"))))))))))
+   Department   : =IF(OR(B6="Muhammad Ameen Iqbal", B6="Wajahat Nadeem"), "Dispatching", IF(OR(B6="Muhammad Abdullah Qureshi", B6="Noor Hassan"), "AI & Revenue Operations", "Sales"))
+   Check-in     : 19:16:52
+   Check-out    : 03:35:14
+   Duration     : 8.31 hours
+   Detected shift: 7pm–4am (expected ~9.0h)
+   Late         : YES — 16 minutes
+   Lates this month : 1
+   Late dates       : 2026-12-01 (16m)
+   Result       : NOT FULFILLED
+   Issues
+      • Late by 16 min (shift 7pm–4am)
+      • Incomplete hours: worked 8.31h, expected ~9.0h (7pm–4am), short by 0.69h
+   Notes
+      • Source status: Work
+
+6. Noman  (=IF(AND(TRIM(A7)="Dispatching", TRIM(B7)="Muhammad Ameen Iqbal"), "PBS-DSP-001",
+IF(AND(TRIM(A7)="AI & Revenue Operations", TRIM(B7)="Muhammad Abdullah Qureshi"), "PBS-OPS-001",
+IF(AND(TRIM(A7)="Dispatching", TRIM(B7)="Wajahat Nadeem"), "PBS-DSP-002",
+IF(AND(TRIM(A7)="Sales", TRIM(B7)="Rafay Sheikh"), "PBS-SLS-008",
+IF(AND(TRIM(A7)="Sales", TRIM(B7)="Sheryar"), "PBS-SLS-010",
+IF(AND(TRIM(A7)="Sales", TRIM(B7)="Noman"), "PBS-SLS-011",
+IF(AND(TRIM(A7)="Sales", TRIM(B7)="Nabeel Tariq"), "PBS-SLS-012",
+IF(AND(TRIM(A7)="AI & Revenue Operations", TRIM(B7)="Noor Hassan"), "PBS-OPS-013",
+IF(AND(TRIM(A7)="Sales", TRIM(B7)="Syed Muhammad Khizer Rizvi"), "PBS-SLS-014", "NOT FOUND"))))))))))
+   Department   : =IF(OR(B7="Muhammad Ameen Iqbal", B7="Wajahat Nadeem"), "Dispatching", IF(OR(B7="Muhammad Abdullah Qureshi", B7="Noor Hassan"), "AI & Revenue Operations", "Sales"))
+   Check-in     : 19:08:51
+   Check-out    : —
+   Detected shift: 7pm–4am (expected ~9.0h)
+   Late         : No
+   Lates this month : 0
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check out
+   Notes
+      • On time for 7pm–4am
+      • Appears to be on 7pm–4am shift
+      • Source status: Work
+
+7. Nabeel Tariq  (=IF(AND(TRIM(A8)="Dispatching", TRIM(B8)="Muhammad Ameen Iqbal"), "PBS-DSP-001",
+IF(AND(TRIM(A8)="AI & Revenue Operations", TRIM(B8)="Muhammad Abdullah Qureshi"), "PBS-OPS-001",
+IF(AND(TRIM(A8)="Dispatching", TRIM(B8)="Wajahat Nadeem"), "PBS-DSP-002",
+IF(AND(TRIM(A8)="Sales", TRIM(B8)="Rafay Sheikh"), "PBS-SLS-008",
+IF(AND(TRIM(A8)="Sales", TRIM(B8)="Sheryar"), "PBS-SLS-010",
+IF(AND(TRIM(A8)="Sales", TRIM(B8)="Noman"), "PBS-SLS-011",
+IF(AND(TRIM(A8)="Sales", TRIM(B8)="Nabeel Tariq"), "PBS-SLS-012",
+IF(AND(TRIM(A8)="AI & Revenue Operations", TRIM(B8)="Noor Hassan"), "PBS-OPS-013",
+IF(AND(TRIM(A8)="Sales", TRIM(B8)="Syed Muhammad Khizer Rizvi"), "PBS-SLS-014", "NOT FOUND"))))))))))
+   Department   : =IF(OR(B8="Muhammad Ameen Iqbal", B8="Wajahat Nadeem"), "Dispatching", IF(OR(B8="Muhammad Abdullah Qureshi", B8="Noor Hassan"), "AI & Revenue Operations", "Sales"))
+   Check-in     : 21:18:06
+   Check-out    : —
+   Detected shift: 9pm–6am (expected ~9.0h)
+   Late         : YES — 18 minutes
+   Lates this month : 1
+   Late dates       : 2026-12-01 (18m)
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check out
+      • Late by 18 min (shift 9pm–6am)
+   Notes
+      • Appears to be on 9pm–6am shift
+      • Source status: Work
+
+8. Noor Hassan  (=IF(AND(TRIM(A9)="Dispatching", TRIM(B9)="Muhammad Ameen Iqbal"), "PBS-DSP-001",
+IF(AND(TRIM(A9)="AI & Revenue Operations", TRIM(B9)="Muhammad Abdullah Qureshi"), "PBS-OPS-001",
+IF(AND(TRIM(A9)="Dispatching", TRIM(B9)="Wajahat Nadeem"), "PBS-DSP-002",
+IF(AND(TRIM(A9)="Sales", TRIM(B9)="Rafay Sheikh"), "PBS-SLS-008",
+IF(AND(TRIM(A9)="Sales", TRIM(B9)="Sheryar"), "PBS-SLS-010",
+IF(AND(TRIM(A9)="Sales", TRIM(B9)="Noman"), "PBS-SLS-011",
+IF(AND(TRIM(A9)="Sales", TRIM(B9)="Nabeel Tariq"), "PBS-SLS-012",
+IF(AND(TRIM(A9)="AI & Revenue Operations", TRIM(B9)="Noor Hassan"), "PBS-OPS-013",
+IF(AND(TRIM(A9)="Sales", TRIM(B9)="Syed Muhammad Khizer Rizvi"), "PBS-SLS-014", "NOT FOUND"))))))))))
+   Department   : =IF(OR(B9="Muhammad Ameen Iqbal", B9="Wajahat Nadeem"), "Dispatching", IF(OR(B9="Muhammad Abdullah Qureshi", B9="Noor Hassan"), "AI & Revenue Operations", "Sales"))
+   Check-in     : —
+   Check-out    : —
+   Lates this month : 0
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check in
+      • Forgot to check out
+   Notes
+      • Source status: Work
+
+9. Syed Muhammad Khizer Rizvi  (=IF(AND(TRIM(A10)="Dispatching", TRIM(B10)="Muhammad Ameen Iqbal"), "PBS-DSP-001",
+IF(AND(TRIM(A10)="AI & Revenue Operations", TRIM(B10)="Muhammad Abdullah Qureshi"), "PBS-OPS-001",
+IF(AND(TRIM(A10)="Dispatching", TRIM(B10)="Wajahat Nadeem"), "PBS-DSP-002",
+IF(AND(TRIM(A10)="Sales", TRIM(B10)="Rafay Sheikh"), "PBS-SLS-008",
+IF(AND(TRIM(A10)="Sales", TRIM(B10)="Sheryar"), "PBS-SLS-010",
+IF(AND(TRIM(A10)="Sales", TRIM(B10)="Noman"), "PBS-SLS-011",
+IF(AND(TRIM(A10)="Sales", TRIM(B10)="Nabeel Tariq"), "PBS-SLS-012",
+IF(AND(TRIM(A10)="AI & Revenue Operations", TRIM(B10)="Noor Hassan"), "PBS-OPS-013",
+IF(AND(TRIM(A10)="Sales", TRIM(B10)="Syed Muhammad Khizer Rizvi"), "PBS-SLS-014", "NOT FOUND"))))))))))
+   Department   : =IF(OR(B10="Muhammad Ameen Iqbal", B10="Wajahat Nadeem"), "Dispatching", IF(OR(B10="Muhammad Abdullah Qureshi", B10="Noor Hassan"), "AI & Revenue Operations", "Sales"))
+   Check-in     : —
+   Check-out    : —
+   Lates this month : 0
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check in
+      • Forgot to check out
+   Notes
+      • Source status: Work
+
+------------------------------------------------------------------------
+End of report
+========================================================================

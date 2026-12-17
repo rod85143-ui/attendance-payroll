@@ -167,6 +167,183 @@ def generate_employee_reports(daily_file: Path, attendance_root: Path | None = N
     }
 
 
+def _employee_id_from_cell(cell) -> str:
+    value = cell.value
+    if value is None:
+        return ""
+    if isinstance(value, int) and not isinstance(value, bool):
+        number_format = cell.number_format or ""
+        if number_format and set(number_format) == {"0"}:
+            return str(value).zfill(len(number_format))
+    return str(value).strip()
+
+
+def _create_consolidated_employee_workbook(records, output_path: Path):
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Time Clock Report"
+
+    source_ws = records[0][0]
+    for col in range(1, len(EXPECTED_HEADERS) + 1):
+        _copy_cell(source_ws.cell(1, col), ws.cell(1, col))
+        letter = get_column_letter(col)
+        source_width = source_ws.column_dimensions[letter].width
+        if source_width:
+            ws.column_dimensions[letter].width = source_width
+    ws.row_dimensions[1].height = source_ws.row_dimensions[1].height
+
+    for new_row, (record_ws, source_row) in enumerate(records, start=2):
+        for col in range(1, len(EXPECTED_HEADERS) + 1):
+            _copy_cell(record_ws.cell(source_row, col), ws.cell(new_row, col))
+        if record_ws.row_dimensions[source_row].height:
+            ws.row_dimensions[new_row].height = record_ws.row_dimensions[source_row].height
+
+        ws.cell(new_row, 6, f'=IF(OR(D{new_row}="",E{new_row}=""),"",E{new_row}-D{new_row})')
+        ws.cell(new_row, 7, f'=IF(F{new_row}="","",F{new_row}*24)')
+        ws.cell(new_row, 4).number_format = record_ws.cell(source_row, 4).number_format or "yyyy-mm-dd hh:mm:ss"
+        ws.cell(new_row, 5).number_format = record_ws.cell(source_row, 5).number_format or "yyyy-mm-dd hh:mm:ss"
+        ws.cell(new_row, 6).number_format = record_ws.cell(source_row, 6).number_format or "[h]:mm:ss"
+        ws.cell(new_row, 7).number_format = record_ws.cell(source_row, 7).number_format or "0.00"
+
+    ws.freeze_panes = source_ws.freeze_panes or "A2"
+    ws.sheet_view.showGridLines = source_ws.sheet_view.showGridLines
+    ws.auto_filter.ref = f"A1:J{max(1, len(records) + 1)}"
+    ws.page_setup.orientation = source_ws.page_setup.orientation
+    ws.page_setup.fitToWidth = source_ws.page_setup.fitToWidth
+    ws.page_setup.fitToHeight = source_ws.page_setup.fitToHeight
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    set_auto_recalc(wb)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_save(wb, output_path)
+    wb.close()
+
+
+def generate_consolidated_employee_report(
+    attendance_root: Path,
+    employee_id: str,
+    year: int | None = None,
+    month: int | None = None,
+    overwrite: bool = False,
+):
+    """Consolidate one employee's rows from daily workbooks, optionally by month."""
+    employee_id = str(employee_id).strip()
+    if not employee_id:
+        raise ValueError("Employee ID cannot be empty.")
+    if (year is None) != (month is None):
+        raise ValueError("Both year and month are required when filtering by month.")
+    if month is not None and not 1 <= month <= 12:
+        raise ValueError(f"Invalid reporting month: {month}.")
+
+    attendance_root = Path(attendance_root)
+    daily_folders = []
+    for folder in attendance_root.glob("??-????-daily-reports"):
+        match = re.fullmatch(r"(\d{2})-(\d{4})-daily-reports", folder.name)
+        if not match:
+            continue
+        folder_month, folder_year = map(int, match.groups())
+        if not 1 <= folder_month <= 12:
+            continue
+        if year is None or (folder_year == year and folder_month == month):
+            daily_folders.append(folder)
+    daily_folders.sort()
+
+    if not daily_folders:
+        scope = f"{year}-{month:02d}" if year is not None else "any month"
+        raise FileNotFoundError(
+            f"No daily report folders found for {scope} under: {attendance_root}"
+        )
+    daily_files = sorted(
+        (path for folder in daily_folders for path in folder.glob("????-??-??.xlsx")),
+        key=lambda path: path.stem,
+    )
+    if not daily_files:
+        raise FileNotFoundError(
+            f"No daily report workbooks found under: {attendance_root}"
+        )
+
+    employee_records = []
+    source_workbooks = []
+    try:
+        for daily_file in daily_files:
+            try:
+                report_date = datetime.strptime(daily_file.stem, "%Y-%m-%d").date()
+            except ValueError as exc:
+                raise ValueError(
+                    f"Daily report filename must use YYYY-MM-DD format: {daily_file.name}"
+                ) from exc
+            folder_match = re.fullmatch(
+                r"(\d{2})-(\d{4})-daily-reports", daily_file.parent.name
+            )
+            folder_month, folder_year = map(int, folder_match.groups())
+            if (
+                report_date.year != folder_year
+                or report_date.month != folder_month
+                or (year is not None and (
+                    report_date.year != year or report_date.month != month
+                ))
+            ):
+                raise ValueError(
+                    f"Daily report {daily_file.name} does not match its month folder."
+                )
+
+            source_wb = load_workbook(daily_file, data_only=False)
+            source_workbooks.append(source_wb)
+            if "Time Clock Report" not in source_wb.sheetnames:
+                raise ValueError(
+                    f"{daily_file.name}: worksheet 'Time Clock Report' is missing."
+                )
+            source_ws = source_wb["Time Clock Report"]
+            actual_headers = [
+                source_ws.cell(1, col).value
+                for col in range(1, len(EXPECTED_HEADERS) + 1)
+            ]
+            if actual_headers != EXPECTED_HEADERS:
+                raise ValueError(
+                    f"{daily_file.name}: unexpected daily report headers: {actual_headers}"
+                )
+
+            for row in range(2, source_ws.max_row + 1):
+                if _employee_id_from_cell(source_ws.cell(row, 3)) == employee_id:
+                    employee_records.append((source_ws, row))
+
+        if not employee_records:
+            scope = f"{year}-{month:02d}" if year is not None else "any month"
+            raise ValueError(
+                f"No daily attendance records found for employee ID '{employee_id}' "
+                f"in {scope}."
+            )
+
+        employee_name = str(employee_records[0][0].cell(employee_records[0][1], 2).value or "").strip()
+        report_period = f"{year}-{month:02d}" if year is not None else "all-dates"
+        if year is not None:
+            output_dir = attendance_root / f"{month:02d}-{year}-employee-reports" / "consolidated"
+        else:
+            output_dir = attendance_root / "employee-reports" / "consolidated"
+        filename = (
+            f"{_safe_filename(employee_name)}_{_safe_filename(employee_id)}_"
+            f"{report_period}.xlsx"
+        )
+        output_path = output_dir / filename
+        if output_path.exists() and not overwrite:
+            status = "skipped-existing"
+        else:
+            _create_consolidated_employee_workbook(employee_records, output_path)
+            status = "written"
+
+        return {
+            "employee_id": employee_id,
+            "employee_name": employee_name,
+            "report_month": report_period,
+            "daily_files_found": len(daily_files),
+            "record_count": len(employee_records),
+            "output": output_path,
+            "status": status,
+        }
+    finally:
+        for source_wb in source_workbooks:
+            source_wb.close()
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Split a generated daily attendance report into individual employee workbooks."

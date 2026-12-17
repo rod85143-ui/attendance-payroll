@@ -1,0 +1,147 @@
+========================================================================
+DAILY ATTENDANCE INSPECTION REPORT
+========================================================================
+Date inspected : 2026-12-10 (Thursday)
+Source file    : C:\Users\PC\Documents\nhs-workspace\Company Projects\attendance-payroll\attendance\12-2026-daily-reports\2026-12-10.xlsx
+Generated at   : 2026-12-16 23:08:06
+Employees      : 9
+Late log       : C:\Users\PC\Documents\nhs-workspace\Company Projects\attendance-payroll\attendance\emp_late.json
+
+Summary        : 0 ALL GOOD  |  9 NOT FULFILLED  |  3 late today
+
+------------------------------------------------------------------------
+
+1. Noor Hassan  (PBS-OPS-013)
+   Department   : AI & Revenue Operations
+   Check-in     : 22:09:30
+   Check-out    : —
+   Detected shift: 9pm–6am (expected ~9.0h)
+   Late         : YES — 69 minutes
+   Lates this month : 2
+   Late dates       : 2026-12-09 (24m), 2026-12-10 (69m)
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check out
+      • Late by 69 min (shift 9pm–6am)
+   Notes
+      • Appears to be on 9pm–6am shift
+      • Source status: Work
+
+2. Syed Muhammad Khizer Rizvi  (PBS-SLS-014)
+   Department   : Sales
+   Check-in     : 19:15:01
+   Check-out    : 03:39:45
+   Duration     : 8.41 hours
+   Detected shift: 7pm–4am (expected ~9.0h)
+   Late         : YES — 15 minutes
+   Lates this month : 3
+   Late dates       : 2026-12-08 (24m), 2026-12-09 (32m), 2026-12-10 (15m)
+   Result       : NOT FULFILLED
+   Issues
+      • Late by 15 min (shift 7pm–4am)
+      • Incomplete hours: worked 8.41h, expected ~9.0h (7pm–4am), short by 0.59h
+   Notes
+      • Source status: Work
+
+3. Muhammad Ameen Iqbal  (PBS-DSP-001)
+   Department   : Dispatching
+   Check-in     : —
+   Check-out    : —
+   Lates this month : 0
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check in
+      • Forgot to check out
+   Notes
+      • Source status: Work
+
+4. Muhammad Abdullah Qureshi  (PBS-OPS-001)
+   Department   : AI & Revenue Operations
+   Check-in     : —
+   Check-out    : —
+   Lates this month : 0
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check in
+      • Forgot to check out
+   Notes
+      • Source status: Work
+
+5. Wajahat Nadeem  (PBS-DSP-002)
+   Department   : Dispatching
+   Check-in     : 18:48:14
+   Check-out    : —
+   Detected shift: 7pm–4am (expected ~9.0h)
+   Late         : No
+   Lates this month : 0
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check out
+   Notes
+      • On time for 7pm–4am
+      • Appears to be on 7pm–4am shift
+      • Source status: Work
+
+6. Rafay Sheikh  (PBS-SLS-008)
+   Department   : Sales
+   Check-in     : 03:39:31
+   Check-out    : 03:40:22
+   Duration     : 0.01 hours
+   Detected shift: 7pm–4am (expected ~9.0h)
+   Late         : No
+   Lates this month : 1
+   Late dates       : 2026-12-09 (19m)
+   Result       : NOT FULFILLED
+   Issues
+      • Incomplete hours: worked 0.01h, expected ~9.0h (7pm–4am), short by 8.99h
+   Notes
+      • On time for 7pm–4am
+      • Source status: Work
+
+7. Sheryar  (PBS-SLS-010)
+   Department   : Sales
+   Check-in     : 19:16:39
+   Check-out    : 03:39:19
+   Duration     : 8.38 hours
+   Detected shift: 7pm–4am (expected ~9.0h)
+   Late         : YES — 16 minutes
+   Lates this month : 3
+   Late dates       : 2026-12-08 (17m), 2026-12-09 (16m), 2026-12-10 (16m)
+   Result       : NOT FULFILLED
+   Issues
+      • Late by 16 min (shift 7pm–4am)
+      • Incomplete hours: worked 8.38h, expected ~9.0h (7pm–4am), short by 0.62h
+   Notes
+      • Source status: Work
+
+8. Noman  (PBS-SLS-011)
+   Department   : Sales
+   Check-in     : —
+   Check-out    : —
+   Lates this month : 0
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check in
+      • Forgot to check out
+   Notes
+      • Source status: Work
+
+9. Nabeel Tariq  (PBS-SLS-012)
+   Department   : Sales
+   Check-in     : 21:14:34
+   Check-out    : —
+   Detected shift: 9pm–6am (expected ~9.0h)
+   Late         : No
+   Lates this month : 1
+   Late dates       : 2026-12-08 (16m)
+   Result       : NOT FULFILLED
+   Issues
+      • Forgot to check out
+   Notes
+      • On time for 9pm–6am
+      • Appears to be on 9pm–6am shift
+      • Source status: Work
+
+------------------------------------------------------------------------
+End of report
+========================================================================

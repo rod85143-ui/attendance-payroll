@@ -25,3 +25,10 @@ logs/
 Thumbs.db
 .vscode/
 .idea/
+
+# google authentication
+credentials.json
+token.json
+
+
+excel-dept-formula.txt

@@ -1,0 +1,23 @@
+========================================================================
+FORMAL LATE WARNING
+========================================================================
+Date          : 2026-12-11
+Threshold     : 3 lates in the current month
+Generated at  : 2026-12-16 23:08:12
+
+The following employee(s) have reached 3 or more lates since the 1st of December 2026:
+
+• Syed Muhammad Khizer Rizvi (PBS-SLS-014)
+  Lates this month : 3
+    - 2026-12-08: 24 min late (check-in 19:24:07, shift 7pm–4am)
+    - 2026-12-09: 32 min late (check-in 19:32:06, shift 7pm–4am)
+    - 2026-12-10: 15 min late (check-in 19:15:01, shift 7pm–4am)
+
+• Sheryar (PBS-SLS-010)
+  Lates this month : 3
+    - 2026-12-08: 17 min late (check-in 19:17:21, shift 7pm–4am)
+    - 2026-12-09: 16 min late (check-in 19:16:26, shift 7pm–4am)
+    - 2026-12-10: 16 min late (check-in 19:16:39, shift 7pm–4am)
+
+This formal warning documents the late arrivals listed above.
+========================================================================

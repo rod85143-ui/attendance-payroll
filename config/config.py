@@ -12,6 +12,8 @@ LOG_DIR = PROJECT_ROOT / "logs"
 SOURCE_FILE = INPUT_DIR / "dec-month-hor.xlsx"
 DAILY_EXPORT_SOURCE_FILE = INPUT_DIR / "dec-month-ver.xlsx"
 MONTHLY_TEMPLATE_FILE = TEMPLATE_DIR / "hours_payroll_2026-11.xlsx"
+WEEKLY_TEMPLATE_FILE = TEMPLATE_DIR / "hours_payroll_2026-11.xlsx"
+WEEKLY_DIR = ATTENDANCE_DIR / "weekly"
 
 # Select the layout used by `python main.py daily`: "vertical" uses
 # SOURCE_FILE, while "horizontal" uses DAILY_EXPORT_SOURCE_FILE.
@@ -29,9 +31,18 @@ DAILY_DUPLICATE_POLICY = "skip"
 # Monthly output is not overwritten unless this is True.
 ALLOW_MONTHLY_OVERWRITE = False
 
+# Weekly output is not overwritten unless this is True.
+ALLOW_WEEKLY_OVERWRITE = False
+
 # Optional company/login defaults. Leave blank if unavailable in the source.
 DEFAULT_COMPANY = ""
 DEFAULT_USER_LOGIN = ""
+
+# Grace minutes for late detection (used by inspection and weekly late reports)
+DEFAULT_GRACE_MINUTES = 15
+
+# Employee shift configuration file (emp_id -> shift details)
+EMPLOYEE_SHIFTS_FILE = PROJECT_ROOT / "config" / "employee_shifts.json"
 
 # The source's Status values are copied unchanged into the Type field.
 # Do not add a mapping until the meanings of codes such as L-W, L-A, A and #

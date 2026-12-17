@@ -17,6 +17,7 @@ from config.config import (
 )
 from scripts.daily_report import copy_missing_punches, write_daily_workbook
 from scripts.excel_utils import parse_time_value
+from scripts.audit_trail import log_source_parsed, log_error
 
 
 def _header_key(value) -> str:
@@ -76,33 +77,40 @@ def parse_daily_export(source_path: Path) -> tuple[list[dict], list[str]]:
     wb = load_workbook(source_path, data_only=True, read_only=True)
     try:
         ws = wb[wb.sheetnames[0]]
-        header_row = None
+        if ws.max_row is None or ws.max_column is None:
+            ws.reset_dimensions()
+
+        header_found = False
         columns = {}
         required = {"personid", "name", "department", "date", "checkin", "checkout", "status"}
-
-        for row_idx in range(1, ws.max_row + 1):
-            candidate = {
-                _header_key(ws.cell(row_idx, col).value): col
-                for col in range(1, ws.max_column + 1)
-                if ws.cell(row_idx, col).value not in (None, "")
-            }
-            if required.issubset(candidate):
-                header_row = row_idx
-                columns = candidate
-                break
-
-        if header_row is None:
-            raise ValueError(
-                "Could not find the daily export header row with Person ID, Name, "
-                "Department, Date, Check-in, Check-out, and Status columns."
-            )
-
         records = []
         issues = []
-        for row_idx in range(header_row + 1, ws.max_row + 1):
-            employee_name = _clean_text(ws.cell(row_idx, columns["name"]).value)
-            id_cell = ws.cell(row_idx, columns["personid"])
-            employee_id = _employee_id(id_cell.value, id_cell.number_format)
+        for row_idx, row in enumerate(ws.iter_rows(), start=1):
+            if not header_found:
+                candidate = {
+                    _header_key(cell.value): col_idx
+                    for col_idx, cell in enumerate(row, start=1)
+                    if cell.value not in (None, "")
+                }
+                if required.issubset(candidate):
+                    columns = candidate
+                    header_found = True
+                continue
+
+            def cell(column_name):
+                column_index = columns[column_name] - 1
+                return row[column_index] if column_index < len(row) else None
+
+            def value(column_name):
+                source_cell = cell(column_name)
+                return source_cell.value if source_cell is not None else None
+
+            employee_name = _clean_text(value("name"))
+            id_cell = cell("personid")
+            employee_id = _employee_id(
+                id_cell.value if id_cell is not None else None,
+                id_cell.number_format if id_cell is not None else "General",
+            )
             if not employee_name and not employee_id:
                 continue
             if not employee_name or not employee_id:
@@ -112,18 +120,14 @@ def parse_daily_export(source_path: Path) -> tuple[list[dict], list[str]]:
                 continue
 
             try:
-                work_date = _parse_work_date(ws.cell(row_idx, columns["date"]).value)
-                checkin_time = _parse_export_time(
-                    ws.cell(row_idx, columns["checkin"]).value
-                )
-                checkout_time = _parse_export_time(
-                    ws.cell(row_idx, columns["checkout"]).value
-                )
+                work_date = _parse_work_date(value("date"))
+                checkin_time = _parse_export_time(value("checkin"))
+                checkout_time = _parse_export_time(value("checkout"))
             except ValueError as exc:
                 issues.append(f"{employee_name} (row {row_idx}): {exc}")
                 continue
 
-            status = _clean_text(ws.cell(row_idx, columns["status"]).value)
+            status = _clean_text(value("status"))
             if checkin_time is None and checkout_time is None and status in ("", "-"):
                 continue
 
@@ -133,9 +137,7 @@ def parse_daily_export(source_path: Path) -> tuple[list[dict], list[str]]:
                 clock_out += timedelta(days=1)
 
             records.append({
-                "department": _clean_text(
-                    ws.cell(row_idx, columns["department"]).value
-                ),
+                "department": _clean_text(value("department")),
                 "employee_name": employee_name,
                 "employee_id": employee_id,
                 "clock_in": clock_in,
@@ -145,6 +147,17 @@ def parse_daily_export(source_path: Path) -> tuple[list[dict], list[str]]:
                 "clock_out_note": "",
                 "work_date": work_date,
             })
+
+        if not header_found:
+            raise ValueError(
+                "Could not find the daily export header row with Person ID, Name, "
+                "Department, Date, Check-in, Check-out, and Status columns."
+            )
+        log_source_parsed(
+            source_file=str(source_path),
+            records_count=len(records),
+            issues=issues if issues else None,
+        )
         return records, issues
     finally:
         wb.close()
@@ -156,12 +169,13 @@ def generate_daily_export_reports(
     monthly_template_path: Path | None = MONTHLY_TEMPLATE_FILE,
     target_date: str | None = DAILY_TARGET_DATE,
     duplicate_policy: str = DAILY_DUPLICATE_POLICY,
+    auto_fill: bool = False,
 ) -> dict:
     records, issues = parse_daily_export(Path(source_path))
     if duplicate_policy not in {"skip", "update", "replace"}:
         raise ValueError("duplicate_policy must be skip, update, or replace.")
 
-    copy_missing_punches(records)
+    auto_filled_count = copy_missing_punches(records, auto_fill=auto_fill)
 
     if target_date:
         selected_date = datetime.strptime(target_date, "%Y-%m-%d").date()
@@ -200,6 +214,7 @@ def generate_daily_export_reports(
         "source_records": len(records),
         "results": results,
         "issues": issues,
+        "auto_filled_count": auto_filled_count,
     }
 
 

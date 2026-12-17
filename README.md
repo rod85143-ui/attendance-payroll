@@ -9,7 +9,7 @@ Python + `openpyxl` automation for local/Windows execution. Converts monthly or 
 | Area | What it does |
 |------|----------------|
 | **Daily reports** | Builds one Excel workbook per day (`Time Clock Report` + `Remarks`) from a monthly calendar source or a vertical daily export |
-| **Employee split** | Splits one daily report into a separate workbook per employee |
+| **Employee reports** | Splits one daily report by employee, or consolidates one employee's rows across all daily reports in a month |
 | **Monthly payroll** | Consolidates all daily files for a month into the payroll template (`Time Clock Report` + `Payroll Summary`) |
 | **Inspection** | Checks missing punches, incomplete hours, and lateness against two night shifts |
 | **Late tracking** | Persistent `emp_late.json` with monthly and rolling-window counts |
@@ -22,7 +22,7 @@ Python + `openpyxl` automation for local/Windows execution. Converts monthly or 
 
 ```text
 attendance-payroll/
-├── main.py                      # CLI: daily / employee / monthly
+├── main.py                      # CLI: daily / employee / monthly / weekly
 ├── inspection.py                # CLI: inspection, late log, reminders, email
 ├── config/
 │   ├── config.py                # Paths, format switch, policies
@@ -33,16 +33,19 @@ attendance-payroll/
 │   ├── daily_export_report.py   # Vertical (row-per-punch) parser
 │   ├── employee_report.py
 │   ├── monthly_report.py
+│   ├── weekly_report.py
 │   └── excel_utils.py
 ├── input/                       # Source attendance workbooks
-├── templates/                   # Monthly payroll template
+├── templates/                   # Monthly/weekly payroll template
 ├── attendance/
 │   ├── MM-YYYY-daily-reports/   # e.g. 12-2026-daily-reports/
 │   ├── MM-YYYY-employee-reports/
+│   ├── employee-reports/consolidated/ # all-date employee consolidations
 │   ├── MM-YYYY-inspections/     # inspection + reminder text files
 │   ├── emp_late.json            # Persistent late history
 │   └── notification_history.json
 ├── payroll/                     # Monthly payroll outputs
+├── weekly/                      # Weekly report outputs
 ├── logs/
 ├── diagram/                     # Workflow diagrams (optional)
 ├── credentials.json             # Gmail OAuth client secrets (optional)
@@ -78,8 +81,11 @@ Place source workbooks in `input/` and the payroll template in `templates/`. Upd
 | `DAILY_EXPORT_SOURCE_FILE` | Vertical daily-export workbook |
 | `DAILY_REPORT_FORMAT` | `"vertical"` or `"horizontal"` — which source `main.py daily` uses |
 | `MONTHLY_TEMPLATE_FILE` | Payroll template path |
+| `WEEKLY_TEMPLATE_FILE` | Weekly report template path (same as monthly by default) |
+| `WEEKLY_DIR` | Output directory for weekly reports |
 | `DAILY_DUPLICATE_POLICY` | `"skip"` (default), `"update"`, or `"replace"` |
 | `ALLOW_MONTHLY_OVERWRITE` | `False` by default |
+| `ALLOW_WEEKLY_OVERWRITE` | `False` by default |
 | `PRESERVE_PAYROLL_INPUTS_BY_EMPLOYEE_NAME` | Carry rates/deductions from template by exact name match |
 
 Folder naming uses **`MM-YYYY`** (e.g. `12-2026-daily-reports`), not month abbreviations.
@@ -132,11 +138,27 @@ Creates:
 
 ```text
 attendance/12-2026-employee-reports/2026-12-03/
-├── Rafay Sheikh_SLS008_2026-12-03.xlsx
+├── Rafay Sheikh_PBS-SLS-008_2026-12-03.xlsx
 └── ...
 ```
 
 Existing files are skipped unless `--overwrite` is used.
+
+### Consolidate one employee for a month
+
+```powershell
+python main.py employee --employee-id PBS-SLS-008
+python main.py employee --month 2026-12 --employee-id PBS-SLS-008
+python main.py employee --month 2026-12 --id PBS-SLS-008 --overwrite
+```
+
+Reads every daily workbook across all `MM-YYYY-daily-reports` folders and writes
+one workbook containing only the selected employee's records. Use optional
+`--month YYYY-MM` to limit the consolidation to one month. It keeps the standard
+ten **Time Clock Report** columns and orders rows by report date. All-date output
+is saved under `attendance/employee-reports/consolidated/`; month-filtered output
+is saved under `MM-YYYY-employee-reports/consolidated/`. An existing file is
+skipped unless `--overwrite` is provided.
 
 ---
 
@@ -159,6 +181,36 @@ Sheets: **Time Clock Report** (12 columns) and **Payroll Summary**.
 Pay rates, deductions, tax, and payment type are **not** invented; they are preserved from the template by employee name when `PRESERVE_PAYROLL_INPUTS_BY_EMPLOYEE_NAME=True`. Review them before approval.
 
 If the monthly file already exists and overwrite is disabled, the command reports the path and stops.
+
+---
+
+## Weekly execution
+
+```powershell
+python main.py weekly --date 2026-12-03
+python main.py weekly --date 2026-12-09
+```
+
+Generates a **Monday–Friday** weekly report for the week containing the given date. Reads daily workbooks from the corresponding `MM-YYYY-daily-reports` folder, consolidates Mon–Fri records (weekend files are ignored), removes exact duplicates, and fills the template. Each employee gets a section with daily rows plus formula subtotals and a grand total.
+
+Output:
+
+```text
+weekly/2026-W49-weekly-report.xlsx
+```
+
+Sheet: **Time Clock Report** (12 columns, same format/style as monthly).  
+No Payroll Summary sheet is generated.
+
+Uses the same template (`templates/hours_payroll_2026-11.xlsx`) and styling as the monthly report:
+- Employee sections with "Sales Person: <Name>" headers
+- Duration formulas (`E-D`) and decimal hours (`F*24`)
+- Per-employee SUBTOTAL rows for duration and decimal hours
+- Grand total SUBTOTAL row
+- Auto-filter on `A1:L<last>`, freeze panes at `A2`
+- All row styles cloned from template rows (header, data, subtotal, grand total)
+
+If the weekly file already exists and overwrite is disabled (`ALLOW_WEEKLY_OVERWRITE=False` in `config/config.py`), the command reports the path and stops.
 
 ---
 
@@ -220,7 +272,7 @@ attendance/12-2026-inspections/
 
 ```json
 {
-  "SLS008": { "name": "Rafay Sheikh", "email": "rafay@example.com" }
+  "PBS-SLS-008": { "name": "Rafay Sheikh", "email": "rafay@example.com" }
 }
 ```
 
@@ -298,9 +350,18 @@ python main.py daily --date 2026-12-07
 python main.py employee --date 2026-12-07
 python main.py employee --date 2026-12-07 --overwrite
 
+# Consolidate one employee's daily reports
+python main.py employee --employee-id PBS-SLS-008
+python main.py employee --month 2026-12 --employee-id PBS-SLS-008
+python main.py employee --month 2026-12 --employee-id PBS-SLS-008 --overwrite
+
 # Monthly payroll
 python main.py monthly
 python main.py monthly --month 2026-12
+
+# Weekly report (Mon-Fri)
+python main.py weekly --date 2026-12-03
+python main.py weekly --date 2026-12-09
 
 # Inspection + late tracking
 python inspection.py --date 2026-12-07

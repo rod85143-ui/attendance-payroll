@@ -33,6 +33,10 @@ from typing import Any
 from openpyxl import load_workbook
 
 from config.config import ATTENDANCE_DIR, LOG_DIR, PROJECT_ROOT
+from scripts.audit_trail import (
+    log_action, log_inspection, log_late_event, log_reminder,
+    log_missing_punches, log_email_notification, log_error,
+)
 
 # ---------------------------------------------------------------------------
 # Optional Gmail imports (only required when --send-emails is used)
@@ -1052,6 +1056,15 @@ def process_notifications(
             )
             print(msg)
             logger.warning(msg)
+            log_email_notification(
+                date=month_key,
+                employee_id=emp_id,
+                employee_name=name,
+                notification_type=ntype,
+                status="skipped",
+                recipient=recipient or "unknown",
+                error="no valid matching employee email in employee_emails.json",
+            )
             skipped_count += 1
             # Do not record a permanent "sent" — remains eligible for retry
             # after the email directory is fixed.
@@ -1074,6 +1087,14 @@ def process_notifications(
             print("-" * 72)
             logger.info(
                 "PREVIEWED %s for %s (%s) -> %s", ntype, name, emp_id, recipient
+            )
+            log_email_notification(
+                date=month_key,
+                employee_id=emp_id,
+                employee_name=name,
+                notification_type=ntype,
+                status="previewed",
+                recipient=recipient,
             )
             previewed_count += 1
             continue
@@ -1098,6 +1119,15 @@ def process_notifications(
                 "SENT %s for %s (%s) -> %s  message_id=%s",
                 ntype, name, emp_id, recipient, msg_id,
             )
+            log_email_notification(
+                date=month_key,
+                employee_id=emp_id,
+                employee_name=name,
+                notification_type=ntype,
+                status="sent",
+                recipient=recipient,
+                message_id=msg_id,
+            )
             sent_count += 1
         except Exception as exc:
             record_notification_attempt(
@@ -1116,6 +1146,15 @@ def process_notifications(
             logger.error(
                 "FAILED %s for %s (%s) -> %s  error=%s",
                 ntype, name, emp_id, recipient, exc,
+            )
+            log_email_notification(
+                date=month_key,
+                employee_id=emp_id,
+                employee_name=name,
+                notification_type=ntype,
+                status="failed",
+                recipient=recipient,
+                error=str(exc),
             )
             failed_count += 1
 
@@ -1202,8 +1241,24 @@ def run_inspection(
                 shift_name=result["shift"] or "",
                 check_in=result["check_in"],
             )
+            log_late_event(
+                date=target_date.isoformat(),
+                employee_id=result["emp_id"],
+                employee_name=result["name"],
+                minutes_late=result["minutes_late"],
+                shift=result["shift"] or "",
+                action_type="recorded",
+            )
         elif row["clock_in_missing"]:
             remove_late_for_date(store, result["emp_id"], target_date)
+            log_late_event(
+                date=target_date.isoformat(),
+                employee_id=result["emp_id"],
+                employee_name=result["name"],
+                minutes_late=0,
+                shift=result["shift"] or "",
+                action_type="removed",
+            )
 
     save_emp_late(store)
     logger.info("Late log updated: %s", EMP_LATE_FILE)
@@ -1215,6 +1270,15 @@ def run_inspection(
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(report_text, encoding="utf-8")
 
+    late_today = sum(1 for r in results if r["is_late"])
+    log_inspection(
+        date=target_date.isoformat(),
+        employees_count=len(results),
+        late_count=late_today,
+        source_file=str(source),
+        target_file=str(out_path),
+    )
+
     print(report_text)
     print()
     print(f"Report written to : {out_path}")
@@ -1223,6 +1287,13 @@ def run_inspection(
 
     missing_punches_path = write_missing_punches_report(target_date, results)
     if missing_punches_path:
+        # Count total exceptions
+        total_exceptions = sum(1 for r in results if r["check_in"] is None or r["check_out"] is None)
+        log_missing_punches(
+            date=target_date.isoformat(),
+            target_file=str(missing_punches_path),
+            exceptions_count=total_exceptions,
+        )
         print(f"Missing punches written to: {missing_punches_path}")
         logger.info("Missing punches report: %s", missing_punches_path)
     else:
@@ -1263,6 +1334,15 @@ def run_inspection(
             "Soft reminder text report: %s (%d employees)",
             rem_path, len(soft_reminder),
         )
+        for emp in soft_reminder:
+            log_reminder(
+                date=target_date.isoformat(),
+                employee_id=emp["emp_id"],
+                employee_name=emp["name"],
+                reminder_type="soft",
+                count=emp["count"],
+                target_file=str(rem_path),
+            )
 
     if formal_warning:
         warning_text = build_late_notice_text(target_date, formal_warning, formal_warning=True)
@@ -1275,6 +1355,15 @@ def run_inspection(
             "Formal warning text report: %s (%d employees)",
             warning_path, len(formal_warning),
         )
+        for emp in formal_warning:
+            log_reminder(
+                date=target_date.isoformat(),
+                employee_id=emp["emp_id"],
+                employee_name=emp["name"],
+                reminder_type="formal",
+                count=emp["count"],
+                target_file=str(warning_path),
+            )
 
     if not soft_reminder and not formal_warning:
         print()
